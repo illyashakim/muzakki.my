@@ -20,8 +20,5 @@
   "routes": [
     { "pattern": "muzakki.my", "custom_domain": true },
     { "pattern": "www.muzakki.my", "custom_domain": true }
-  ],
-  "vars": {
-    "GOOGLE_SHEET_CSV_URL": ""
-  }
+  ]
 }

@@ -136,12 +136,18 @@ npm run preview
 Google Sheet sedia guna telah disimpan di folder Google Drive **`MUZAKKI.MY`**:
 - **[Muzakki.my - Konfigurasi Kadar Zakat](https://docs.google.com/spreadsheets/d/141Q243VqI1ZYHG_or72HUsmMP5ETWseHWHFMwrIk4pA/edit)**
 
-### Langkah Pengaktifan (3 Langkah):
-1. Buka Google Sheet di atas.
-2. Klik **File → Share → Publish to web** → pilih tab utama dan format **Comma-separated values (.csv)** → klik **Publish** dan salin pautan CSV tersebut.
-3. Tampal pautan CSV tersebut ke dalam pemboleh ubah persekitaran Cloudflare **`GOOGLE_SHEET_CSV_URL`**:
-   - Melalui **Cloudflare Dashboard → Workers & Pages → `muzakki-my` → Settings → Variables and Secrets**, **ATAU**
-   - Di dalam `wrangler.jsonc` bahagian `"vars"` diikuti `npm run deploy`.
+### Status Sambungan: Aktif ✓ (Cloudflare Worker Secret)
+Pautan CSV Google Sheet yang telah diterbitkan telah disambungkan secara langsung kepada `https://muzakki.my/api/config` sebagai **Cloudflare Worker Secret (`GOOGLE_SHEET_CSV_URL`)** yang disulitkan (tidak didedahkan dalam kod sumber GitHub).
+
+Untuk menukar atau mengemas kini pautan CSV pada masa hadapan:
+1. Buka Google Sheet di atas → **File → Share → Publish to web** → format **Comma-separated values (.csv)**.
+2. Simpan pautan CSV sebagai rahsia disulitkan di Cloudflare:
+   ```bash
+   npx wrangler secret put GOOGLE_SHEET_CSV_URL
+   ```
+   *(Atau melalui **Cloudflare Dashboard → Workers & Pages → `muzakki-my` → Settings → Variables and Secrets**).*
+
+Sebarang suntingan kadar Nisab, harga emas/perak, kadar Fitrah/Fidyah, atau teks banner di Google Sheet akan berkuat kuasa secara automatik di `https://muzakki.my` dalam masa **≤ 30 minit** (*edge cache* `s-maxage=1800`).
 
 ### Skema Kunci Google Sheet (`key | value | penerangan`)
 
