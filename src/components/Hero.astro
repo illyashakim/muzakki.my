@@ -1,0 +1,145 @@
+---
+import { DEFAULT_CONFIG } from '../lib/config';
+import { formatRM } from '../lib/zakat-calculator';
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white islamic-pattern">
+  <!-- Decorative subtle glow -->
+  <div class="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <!-- Left: Marketing Headline & CTAs -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-emerald-800/80 border border-emerald-600/60 px-3.5 py-1.5 text-xs font-semibold text-amber-200">
+          <svg class="h-4 w-4 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M16.403 12.652a3 3 0 000-5.304 3 3 0 00-3.75-3.751 3 3 0 00-5.305 0 3 3 0 00-3.751 3.75 3 3 0 000 5.305 3 3 0 003.75 3.751 3 3 0 005.305 0 3 3 0 003.751-3.75zm-2.546-4.46a.75.75 0 00-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+          </svg>
+          <span>Ejen Rasmi Lembaga Zakat Negeri Kedah (LZNK) • Kod Ejen ESA000092</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
+          Tunaikan Zakat Anda Dengan <span class="text-amber-300">Mudah, Sah & Berkat</span> Bersama SRAI Kulim
+        </h1>
+
+        <p class="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl">
+          Kira kesemua <strong>10 jenis zakat</strong> mengikut ketetapan rasmi LZNK Kedah secara percuma dan bayar terus melalui saluran rasmi Wakil Amil <strong>Sekolah Rendah Islam Al-Islah (SRAI) Kulim</strong>. Terima resit rasmi LZNK untuk <strong>rebat cukai LHDN 100%</strong> sambil menyokong pembangunan pendidikan anak-anak Islam.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <a
+            data-cta="bayar"
+            href={DEFAULT_CONFIG.cta_bayar_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-amber-400 px-6 py-4 text-base font-extrabold text-emerald-950 shadow-lg shadow-emerald-950/30 hover:bg-amber-300 active:scale-[0.99] transition-all"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+            </svg>
+            Bayar Zakat Sekarang
+          </a>
+
+          <a
+            data-cta="whatsapp"
+            href={DEFAULT_CONFIG.cta_whatsapp_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white/10 border border-white/25 backdrop-blur-sm px-6 py-4 text-base font-bold text-white hover:bg-white/20 active:scale-[0.99] transition-all"
+          >
+            <svg class="h-5 w-5 text-emerald-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.011c0 1.763.46 3.485 1.335 5.004L2 22l5.11-1.34a9.975 9.975 0 004.92 1.298h.004c5.52 0 10.01-4.49 10.01-10.012C22.045 6.425 17.554 2 12.031 2zm5.825 14.15c-.246.693-1.43 1.326-1.976 1.41-.51.077-1.158.11-1.87-.116-.43-.137-.983-.32-1.693-.627-2.98-1.286-4.925-4.3-5.075-4.5-.148-.2-1.21-1.61-1.21-3.07 0-1.462.765-2.18 1.036-2.478.272-.297.593-.372.79-.372.198 0 .396.002.569.01.183.01.428-.07.67.51.247.594.84 2.05.915 2.199.074.148.123.321.024.52-.098.198-.148.321-.296.495-.148.173-.312.387-.445.52-.148.148-.303.31-.13.606.173.297.768 1.268 1.65 2.054 1.135 1.011 2.091 1.324 2.388 1.473.297.148.47.123.643-.075.173-.198.742-.866.94-1.163.198-.297.396-.248.668-.149.272.1 1.732.817 2.029.965.297.149.495.223.569.347.074.124.074.718-.173 1.411z" />
+            </svg>
+            WhatsApp Amil SRAI Kulim
+          </a>
+        </div>
+
+        <!-- Trust Signals -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-emerald-700/60 text-xs text-emerald-100">
+          <div class="flex items-center gap-2">
+            <span class="h-6 w-6 rounded-lg bg-emerald-800 flex items-center justify-center text-amber-300 font-bold shrink-0">✓</span>
+            <span>Resit Rasmi LZNK</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-6 w-6 rounded-lg bg-emerald-800 flex items-center justify-center text-amber-300 font-bold shrink-0">✓</span>
+            <span>Rebat Cukai LHDN 100%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-6 w-6 rounded-lg bg-emerald-800 flex items-center justify-center text-amber-300 font-bold shrink-0">✓</span>
+            <span>Sokong Dana SRAI Kulim</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-6 w-6 rounded-lg bg-emerald-800 flex items-center justify-center text-amber-300 font-bold shrink-0">✓</span>
+            <span>Bimbingan Amil Percuma</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Kedah Reference Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-white text-slate-900 p-6 sm:p-7 shadow-2xl shadow-emerald-950/40 ring-1 ring-amber-400/30">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Rujukan Rasmi Negeri Kedah</p>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Kadar Semasa LZNK</h2>
+            </div>
+            <span class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-semibold text-emerald-800">
+              <span data-config="tarikh_kemaskini">{DEFAULT_CONFIG.tarikh_kemaskini}</span>
+            </span>
+          </div>
+
+          <dl class="mt-5 space-y-3.5 text-sm">
+            <div class="flex items-center justify-between rounded-2xl bg-emerald-50/80 px-4 py-3 border border-emerald-100">
+              <dt class="text-slate-600 font-medium">Nisab Emas Taqdiri (85g)</dt>
+              <dd class="font-extrabold text-emerald-900 text-base tabular-nums" data-config="nisab_emas_rm_fmt">
+                {formatRM(DEFAULT_CONFIG.nisab_emas_rm)}
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-slate-50 px-4 py-3 border border-slate-100">
+                <dt class="text-xs text-slate-500">Harga Emas Rujukan</dt>
+                <dd class="font-bold text-slate-900 mt-0.5 tabular-nums">
+                  <span data-config="harga_emas_gram_fmt">{formatRM(DEFAULT_CONFIG.harga_emas_gram)}</span>/g
+                </dd>
+              </div>
+              <div class="rounded-2xl bg-slate-50 px-4 py-3 border border-slate-100">
+                <dt class="text-xs text-slate-500">Uruf Emas Perhiasan</dt>
+                <dd class="font-bold text-slate-900 mt-0.5 tabular-nums">
+                  <span data-config="uruf_emas_gram">{DEFAULT_CONFIG.uruf_emas_gram}</span> gram
+                </dd>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-slate-50 px-4 py-3 border border-slate-100">
+                <dt class="text-xs text-slate-500">Zakat Fitrah Kedah</dt>
+                <dd class="font-bold text-slate-900 mt-0.5 tabular-nums" data-config="fitrah_summary">
+                  RM{DEFAULT_CONFIG.fitrah_tempatan} / RM{DEFAULT_CONFIG.fitrah_import} / RM{DEFAULT_CONFIG.fitrah_basmathi}
+                </dd>
+              </div>
+              <div class="rounded-2xl bg-slate-50 px-4 py-3 border border-slate-100">
+                <dt class="text-xs text-slate-500">Nisab Padi Kedah</dt>
+                <dd class="font-bold text-slate-900 mt-0.5 tabular-nums">
+                  <span data-config="nisab_padi_kg">{DEFAULT_CONFIG.nisab_padi_kg.toLocaleString('ms-MY')}</span> kg
+                </dd>
+              </div>
+            </div>
+          </dl>
+
+          <a
+            href="#kalkulator"
+            class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-900 px-5 py-3.5 text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
+          >
+            Mula Kira Zakat Anda (10 Jenis)
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clip-rule="evenodd" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

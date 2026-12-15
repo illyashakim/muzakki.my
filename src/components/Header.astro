@@ -1,0 +1,75 @@
+---
+import { DEFAULT_CONFIG } from '../lib/config';
+import { formatRM } from '../lib/zakat-calculator';
+---
+
+<!-- 1. Dynamic Announcement Bar (controllable via Google Sheet) -->
+<div
+  id="announcement-bar"
+  class="bg-emerald-950 text-emerald-50 border-b border-emerald-800/70 text-xs sm:text-sm"
+>
+  <div class="mx-auto max-w-6xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
+    <span class="inline-flex items-center gap-1.5 font-medium">
+      <span class="inline-block h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>
+      <span data-config="banner_teks">{DEFAULT_CONFIG.banner_teks}</span>
+    </span>
+    <span class="hidden sm:inline text-emerald-600" aria-hidden="true">|</span>
+    <span class="inline-flex items-center gap-1 text-amber-300 font-semibold tabular-nums">
+      Nisab Kedah: <span data-config="nisab_emas_rm_fmt">{formatRM(DEFAULT_CONFIG.nisab_emas_rm)}</span>
+    </span>
+  </div>
+</div>
+
+<!-- Sticky Navigation Header -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+  <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="h-10 w-10 rounded-xl bg-emerald-900 flex items-center justify-center shadow-sm ring-1 ring-amber-400/40 shrink-0">
+        <svg class="h-6 w-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 8L39 16.5L50 14.5L48 25.5L56 32L48 38.5L50 49.5L39 47.5L32 56L25 47.5L14 49.5L16 38.5L8 32L16 25.5L14 14.5L25 16.5L32 8Z" fill="#047857" stroke="#F59E0B" stroke-width="2.5"/>
+          <path d="M21.5 41.5V22.5H26.3L32 32.3L37.7 22.5H42.5V41.5H38V30.2L33.3 38H30.7L26 30.2V41.5H21.5Z" fill="#FEF3C7"/>
+        </svg>
+      </div>
+      <div class="leading-tight">
+        <span class="block text-lg font-extrabold tracking-tight text-emerald-950 group-hover:text-emerald-700 transition-colors">
+          Muzakki<span class="text-amber-600">.my</span>
+        </span>
+        <span class="block text-[11px] font-medium text-slate-500">
+          Wakil Amil Sah LZNK • SRAI Kulim
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 whitespace-nowrap" aria-label="Navigasi Utama">
+      <a href="#kalkulator" class="hover:text-emerald-800 transition-colors">Kalkulator Zakat</a>
+      <a href="#kelebihan" class="hover:text-emerald-800 transition-colors">Kelebihan</a>
+      <a href="#cara-bayar" class="hover:text-emerald-800 transition-colors">Cara Bayar</a>
+      <a href="#profil-amil" class="hover:text-emerald-800 transition-colors">Profil Amil</a>
+      <a href="#faq" class="hover:text-emerald-800 transition-colors">Soalan Lazim</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        data-cta="whatsapp"
+        href={DEFAULT_CONFIG.cta_whatsapp_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-100 transition-colors"
+      >
+        WhatsApp Amil
+      </a>
+      <a
+        data-cta="bayar"
+        href={DEFAULT_CONFIG.cta_bayar_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs sm:text-sm font-bold text-emerald-950 shadow-sm hover:bg-amber-400 transition-colors"
+      >
+        Bayar Zakat
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>

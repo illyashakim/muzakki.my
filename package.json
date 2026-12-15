@@ -1,0 +1,26 @@
+{
+  "name": "muzakki-my",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portal rasmi pemasaran & kalkulator zakat Kedah (LZNK) oleh Wakil Amil SRAI Kulim - muzakki.my",
+  "scripts": {
+    "build:css": "tailwindcss -i src/styles/global.css -o public/styles.css --minify",
+    "dev": "npm run build:css && astro dev",
+    "build": "npm run build:css && astro build",
+    "preview": "npm run build && wrangler dev",
+    "check": "astro check && tsc -p tsconfig.worker.json --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "cf-typegen": "wrangler types",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.172.1"
+  }
+}

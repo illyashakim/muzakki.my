@@ -1,0 +1,88 @@
+---
+import { DEFAULT_CONFIG } from '../lib/config';
+const year = new Date().getFullYear();
+---
+
+<!-- Section 8: Footer -->
+<footer class="bg-emerald-950 text-emerald-100 border-t border-emerald-900">
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl font-extrabold text-white">
+            Muzakki<span class="text-amber-400">.my</span>
+          </span>
+          <span class="rounded-md bg-emerald-900 border border-emerald-700 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+            ESA000092
+          </span>
+        </div>
+        <p class="text-sm text-emerald-200/85 leading-relaxed">
+          Laman pemasaran dan kalkulator zakat rasmi bagi saluran Wakil Amil <strong>Sekolah Rendah Islam Al-Islah (SRAI) Kulim</strong> di bawah <strong>Lembaga Zakat Negeri Kedah (LZNK)</strong>.
+        </p>
+        <p class="text-xs text-emerald-300/75 leading-relaxed">
+          Penafian: Semua kiraan di kalkulator ini adalah anggaran panduan berdasarkan ketetapan LZNK Kedah. Bayaran rasmi diproses secara selamat terus melalui portal rasmi JomZakat Kedah.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 space-y-2.5 text-sm">
+        <h3 class="font-bold text-white uppercase tracking-wider text-xs">Hubungi Wakil Amil</h3>
+        <p class="text-emerald-200/90">
+          Sekolah Rendah Islam Al-Islah (SRAI) Kulim<br />
+          No. 132, Jalan Putra 8, Pusat Perniagaan Putra,<br />
+          09000 Kulim, Kedah Darul Aman
+        </p>
+        <p class="text-amber-300 font-semibold tabular-nums">
+          WhatsApp / Tel: +60 16-666 5073
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5 text-sm">
+        <h3 class="font-bold text-white uppercase tracking-wider text-xs">Pautan Pantas</h3>
+        <ul class="space-y-2 text-emerald-200/90">
+          <li><a href="#kalkulator" class="hover:text-amber-300 transition-colors">Kalkulator 10 Jenis Zakat</a></li>
+          <li><a href="#kelebihan" class="hover:text-amber-300 transition-colors">Kelebihan & Rebat Cukai</a></li>
+          <li><a href="#faq" class="hover:text-amber-300 transition-colors">Soalan Lazim (FAQ)</a></li>
+          <li>
+            <a data-cta="bayar" href={DEFAULT_CONFIG.cta_bayar_url} target="_blank" rel="noopener noreferrer" class="text-amber-300 font-semibold hover:underline">
+              Portal Rasmi JomZakat Kedah ↗
+            </a>
+          </li>
+          <li>
+            <a data-cta="whatsapp" href={DEFAULT_CONFIG.cta_whatsapp_url} target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors">
+              WhatsApp Amil SRAI Kulim ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-emerald-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-300/75">
+      <p>© {year} Muzakki.my • Wakil Amil Sah LZNK (SRAI Kulim). Hak cipta terpelihara.</p>
+      <p>Privasi Terjaga • Pengiraan 100% di peranti anda tanpa simpanan data peribadi.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Mobile Bottom CTA Bar -->
+<div class="fixed inset-x-0 bottom-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+  <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+    <a
+      data-cta="bayar"
+      href={DEFAULT_CONFIG.cta_bayar_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-3 text-xs font-extrabold text-emerald-950 shadow-sm active:scale-[0.98]"
+    >
+      Bayar Zakat
+    </a>
+    <a
+      data-cta="whatsapp"
+      href={DEFAULT_CONFIG.cta_whatsapp_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-900 px-3 py-3 text-xs font-bold text-white shadow-sm active:scale-[0.98]"
+    >
+      WhatsApp Amil
+    </a>
+  </div>
+</div>

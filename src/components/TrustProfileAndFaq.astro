@@ -1,0 +1,158 @@
+---
+import { DEFAULT_CONFIG } from '../lib/config';
+
+const faqs = [
+  {
+    q: 'Adakah bayaran zakat melalui Muzakki.my / SRAI Kulim layak mendapat rebat cukai LHDN?',
+    a: 'Ya, 100% layak. Pautan bayaran di laman ini menghantar anda terus ke portal rasmi JomZakat Lembaga Zakat Negeri Kedah (LZNK) dengan kod ejen rasmi SRAI Kulim (ESA000092). Resit rasmi LZNK diiktiraf oleh LHDN untuk rebat cukai individu di bawah Seksyen 6A(3) Akta Cukai Pendapatan 1967.',
+  },
+  {
+    q: 'Apakah perbezaan membayar terus di laman LZNK berbanding melalui pautan Wakil Amil SRAI Kulim ini?',
+    a: 'Kadar zakat dan resit rasmi yang anda terima adalah 100% sama. Bezanya, apabila anda membayar melalui pautan wakil amil SRAI Kulim (kod ESA000092), sebahagian komisen/dana ejen rasmi yang diperuntukkan oleh LZNK akan disalurkan kembali untuk menyokong pembangunan serta operasi pendidikan Sekolah Rendah Islam Al-Islah (SRAI) Kulim — tanpa sebarang caj tambahan kepada anda.',
+  },
+  {
+    q: 'Bolehkah saya menunaikan zakat di sini jika saya tinggal atau bekerja di negeri lain?',
+    a: 'Ya, bayaran zakat melalui LZNK adalah sah di sisi syarak dan resit rasmi LZNK diterima untuk tuntutan rebat cukai LHDN di seluruh Malaysia. Anda boleh menghubungi Amil SRAI Kulim di WhatsApp jika memerlukan panduan lanjut.',
+  },
+  {
+    q: 'Bolehkah saya membuat bayaran zakat pendapatan secara bulanan?',
+    a: 'Boleh. Selepas mengira Zakat Pendapatan di kalkulator kami, anda akan melihat anggaran bayaran bulanan (Jumlah Tahunan ÷ 12). Anda boleh menunaikannya secara bulanan di portal JomZakat Kedah atau hubungi Amil kami di WhatsApp untuk panduan penyediaan potongan gaji bulanan.',
+  },
+  {
+    q: 'Adakah maklumat gaji, simpanan atau harta yang saya masukkan di kalkulator disimpan?',
+    a: 'Tidak sama sekali. Semua pengiraan dilakukan 100% di pelayar peranti anda sendiri. Laman muzakki.my tidak menyimpan, merekod, atau menghantar maklumat kewangan anda ke mana-mana pelayan.',
+  },
+  {
+    q: 'Adakah anggaran kalkulator ini bersifat muktamad?',
+    a: 'Kalkulator ini dibina berdasarkan formula dan kadar rujukan rasmi LZNK Kedah sebagai panduan pantas. Sekiranya anda mempunyai kes harta campuran, liabiliti perniagaan yang kompleks, atau persoalan fiqh khusus, sila hubungi Amil SRAI Kulim di WhatsApp untuk pengesahan taksiran percuma.',
+  },
+];
+---
+
+<!-- Section 6: Profil & Bukti Kepercayaan SRAI Kulim -->
+<section id="profil-amil" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white p-7 sm:p-10 lg:p-12 shadow-xl islamic-pattern">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/40 px-3.5 py-1 text-xs font-bold text-amber-300">
+            Profil Institusi Wakil Amil
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Sekolah Rendah Islam Al-Islah (SRAI) Kulim
+          </h2>
+          <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
+            <strong>SRAI Kulim</strong> ialah institusi pendidikan Islam yang dilantik sebagai ejen / wakil amil sah oleh <strong>Lembaga Zakat Negeri Kedah (LZNK)</strong> bagi memudahkan masyarakat menunaikan kewajipan zakat harta, pendapatan, perniagaan dan lain-lain dengan resit rasmi yang diiktiraf.
+          </p>
+
+          <dl class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+              <dt class="text-xs text-emerald-200 uppercase tracking-wider font-semibold">Kod Ejen Rasmi LZNK</dt>
+              <dd class="mt-1 font-extrabold text-amber-300 text-base tracking-wide">ESA000092</dd>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+              <dt class="text-xs text-emerald-200 uppercase tracking-wider font-semibold">Talian / WhatsApp Amil</dt>
+              <dd class="mt-1 font-bold text-white text-base tabular-nums">+60 16-666 5073</dd>
+            </div>
+            <div class="sm:col-span-2 rounded-2xl bg-white/10 border border-white/15 p-4">
+              <dt class="text-xs text-emerald-200 uppercase tracking-wider font-semibold">Alamat Sekolah</dt>
+              <dd class="mt-1 text-emerald-50">
+                No. 132, Jalan Putra 8, Pusat Perniagaan Putra, 09000 Kulim, Kedah Darul Aman
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Institutional Credential Card (Drop-in ready for official logo/certificate) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-white text-slate-900 p-6 shadow-lg border border-amber-300/40">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-slate-100">
+              <div class="h-14 w-14 rounded-2xl bg-emerald-950 flex items-center justify-center shrink-0 ring-2 ring-amber-400/50">
+                <svg class="h-8 w-8" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 8L39 16.5L50 14.5L48 25.5L56 32L48 38.5L50 49.5L39 47.5L32 56L25 47.5L14 49.5L16 38.5L8 32L16 25.5L14 14.5L25 16.5L32 8Z" fill="#047857" stroke="#F59E0B" stroke-width="2.5"/>
+                  <path d="M21.5 41.5V22.5H26.3L32 32.3L37.7 22.5H42.5V41.5H38V30.2L33.3 38H30.7L26 30.2V41.5H21.5Z" fill="#FEF3C7"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Pengesahan Ejen Kutipan</p>
+                <p class="font-extrabold text-slate-900 text-base">SRAI Kulim • LZNK</p>
+                <p class="text-xs text-slate-500">Saluran Rasmi: jom.zakatkedah.com.my</p>
+              </div>
+            </div>
+
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span>Semua transaksi diproses terus di pelayan rasmi <strong>JomZakat Kedah (HTTPS)</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span>Tiada pindahan wang ke akaun peribadi — telus dan boleh disahkan terus dengan LZNK.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span>Resit rasmi dijana untuk tuntutan rebat cukai LHDN.</span>
+              </li>
+            </ul>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2.5">
+              <a
+                data-cta="bayar"
+                href={DEFAULT_CONFIG.cta_bayar_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center rounded-xl bg-amber-500 px-4 py-3 text-sm font-extrabold text-emerald-950 hover:bg-amber-400 transition-colors"
+              >
+                Bayar Zakat Melalui Ejen ESA000092
+              </a>
+              <a
+                data-cta="whatsapp"
+                href={DEFAULT_CONFIG.cta_whatsapp_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition-colors"
+              >
+                Hubungi Amil di WhatsApp (+60 16-666 5073)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Soalan Lazim (FAQ) -->
+<section id="faq" class="py-16 sm:py-20 bg-[#FAF9F6]">
+  <div class="mx-auto max-w-4xl px-4">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
+        Soalan Lazim
+      </span>
+      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">
+        Pertanyaan Umum Tentang Zakat & Rebat Cukai
+      </h2>
+    </div>
+
+    <div class="mt-10 space-y-3.5">
+      {faqs.map((item, index) => (
+        <details
+          class="group rounded-2xl bg-white border border-slate-200/80 shadow-sm open:border-emerald-300 transition-colors"
+          open={index === 0}
+        >
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left font-bold text-slate-900 text-sm sm:text-base list-none">
+            <span>{item.q}</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800 group-open:rotate-180 transition-transform">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+            {item.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

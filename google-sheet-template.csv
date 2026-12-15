@@ -1,0 +1,20 @@
+key,value,penerangan
+nisab_emas_rm,32871.27,Kadar Nisab Taqdiri Kedah (LZNK) semasa dalam RM (85g emas)
+harga_emas_gram,386.72,Harga emas semasa per gram rujukan LZNK (RM)
+harga_perak_gram,4.50,Harga perak semasa per gram rujukan LZNK (RM)
+uruf_emas_gram,200,Had uruf emas perhiasan dipakai di Negeri Kedah (gram)
+nisab_padi_kg,1306,Nisab berat bersih hasil padi Negeri Kedah (kg)
+had_kifayah_diri,10000,Tolakan asas diri sendiri setahun LZNK (RM)
+had_kifayah_isteri,4000,Tolakan setiap isteri setahun LZNK (RM)
+had_kifayah_anak,2000,Tolakan setiap anak tanggungan setahun LZNK (RM)
+fitrah_tempatan,9.00,Kadar Zakat Fitrah Kedah - Beras Tempatan (RM)
+fitrah_import,15.00,Kadar Zakat Fitrah Kedah - Beras Import (RM)
+fitrah_basmathi,23.00,Kadar Zakat Fitrah Kedah - Beras Basmathi (RM)
+fidyah_asas_rm,2.00,Kadar Fidyah Kedah sehari - Beras Super Special Import (RM)
+fidyah_tinggi_rm,4.00,Kadar Fidyah Kedah sehari - Beras Wangi/Perang/Pulut (RM)
+banner_aktif,true,Taip true untuk papar bar pengumuman atas atau false untuk sembunyi
+banner_teks,Tunaikan Zakat Anda Melalui Wakil Amil Sah LZNK (SRAI Kulim) — Layak Rebat Cukai LHDN 100%!,Teks bar pengumuman di bahagian paling atas laman
+tarikh_kemaskini,Disember 2026,Tarikh rujukan kemaskini kadar dipaparkan pada kalkulator
+cta_bayar_url,https://jom.zakatkedah.com.my?QRH=RVNBMDAwMDkyfDExMDA=,Pautan rasmi pembayaran JomZakat Kedah (Kod Ejen ESA000092)
+cta_whatsapp_url,https://sraikulim.wasap.my,Pautan WhatsApp umum Amil SRAI Kulim
+whatsapp_phone,60166665073,Nombor telefon WhatsApp Amil (format 601xxxxxxxx tanpa tanda +) untuk mesej pra-isi kalkulator

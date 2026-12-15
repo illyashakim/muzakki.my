@@ -1,0 +1,122 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = 'Muzakki.my — Kalkulator & Bayaran Zakat Kedah (Wakil Amil Sah LZNK SRAI Kulim)',
+  description = 'Kira kesemua 10 jenis zakat mengikut ketetapan rasmi LZNK Kedah dan tunaikan zakat anda melalui Wakil Amil Sah SRAI Kulim (ESA000092). Resit rasmi LZNK & layak rebat cukai LHDN 100%.',
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://muzakki.my').toString();
+const ogImageUrl = 'https://muzakki.my/og-image.jpg';
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Muzakki.my — Wakil Amil Zakat SRAI Kulim (LZNK)',
+  url: 'https://muzakki.my',
+  logo: 'https://muzakki.my/favicon.svg',
+  telephone: '+60166665073',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'No. 132, Jalan Putra 8, Pusat Perniagaan Putra',
+    addressLocality: 'Kulim',
+    addressRegion: 'Kedah',
+    postalCode: '09000',
+    addressCountry: 'MY',
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Adakah bayaran zakat melalui Muzakki.my / SRAI Kulim layak mendapat rebat cukai LHDN?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Ya. Pembayaran melalui pautan rasmi JomZakat Kedah (kod ejen ESA000092) akan mengeluarkan resit rasmi Lembaga Zakat Negeri Kedah (LZNK) yang layak untuk tuntutan rebat cukai pendapatan individu LHDN 100% di bawah Seksyen 6A(3) Akta Cukai Pendapatan 1967.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Apakah kelebihan membayar zakat melalui Wakil Amil SRAI Kulim?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Anda menunaikan kewajipan zakat secara sah terus kepada LZNK sambil membantu menjana dana pembangunan dan pendidikan pelajar di Sekolah Rendah Islam Al-Islah (SRAI) Kulim melalui saluran ejen amil yang diiktiraf.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Bolehkah saya bayar zakat di sini jika saya tinggal atau bekerja di luar Kedah?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Zakat yang dibayar melalui LZNK adalah sah di sisi syarak dan resit rasmi LZNK diiktiraf oleh LHDN di seluruh Malaysia. Anda juga boleh menghubungi Amil SRAI Kulim melalui WhatsApp untuk khidmat nasihat lanjut.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Adakah data kewangan yang saya masukkan dalam kalkulator disimpan?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Tidak. Kesemua pengiraan zakat dijalankan 100% secara terus di peranti/pelayar anda. Tiada sebarang data gaji, simpanan atau maklumat peribadi dihantar atau disimpan di pelayan.',
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#064E3B" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / WhatsApp / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ms_MY" />
+    <meta property="og:site_name" content="Muzakki.my — Zakat Kedah (SRAI Kulim)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Muzakki.my — Kalkulator & Bayaran Zakat Kedah (Wakil Amil Sah LZNK SRAI Kulim)" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Compiled Tailwind CSS -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Structured Data (Non-executable JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </head>
+  <body class="min-h-screen bg-[#FAF9F6] text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950 pb-20 md:pb-0">
+    <slot />
+  </body>
+</html>

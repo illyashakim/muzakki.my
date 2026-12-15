@@ -1,0 +1,565 @@
+---
+import { DEFAULT_CONFIG } from '../lib/config';
+import { formatRM } from '../lib/zakat-calculator';
+
+const popularTabs = [
+  { id: 'pendapatan', label: 'Pendapatan', badge: 'Popular' },
+  { id: 'simpanan', label: 'Wang Simpanan', badge: 'Popular' },
+  { id: 'emas', label: 'Emas & Perak', badge: 'Uruf 200g' },
+  { id: 'perniagaan', label: 'Perniagaan', badge: 'Syarikat' },
+];
+
+const otherTabs = [
+  { id: 'kwsp', label: 'KWSP' },
+  { id: 'saham', label: 'Saham & Pelaburan' },
+  { id: 'padi', label: 'Padi / Pertanian' },
+  { id: 'ternakan', label: 'Ternakan' },
+  { id: 'fitrah', label: 'Zakat Fitrah' },
+  { id: 'fidyah', label: 'Fidyah Puasa' },
+];
+---
+
+<section id="kalkulator" class="py-12 sm:py-16 lg:py-20 bg-[#FAF9F6]">
+  <div class="mx-auto max-w-6xl px-4">
+    <!-- Section Title -->
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="inline-block rounded-full bg-emerald-100 border border-emerald-200 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-900">
+        Kalkulator Zakat Rasmi Kedah (LZNK)
+      </span>
+      <h2 class="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+        Kira Kesemua 10 Jenis Zakat Dalam 1 Minit
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-600">
+        Menggunakan ketetapan <strong>Negeri Kedah (LZNK)</strong> termasuk Nisab Taqdiri, Had Kifayah Kedah, dan Uruf Emas Perhiasan <span data-config="uruf_emas_gram">{DEFAULT_CONFIG.uruf_emas_gram}</span>g. Semua kiraan diproses terus di peranti anda — <strong>100% privasi terjaga</strong>.
+      </p>
+    </div>
+
+    <!-- Calculator Tabs -->
+    <div class="mt-8 space-y-3" role="tablist" aria-label="Kategori Kalkulator Zakat">
+      <!-- Tier 1: Popular -->
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Kategori Utama</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {popularTabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-calc-tab={tab.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'calc-tab flex items-center justify-between gap-2 rounded-2xl px-4 py-3.5 text-left text-sm font-bold border transition-all cursor-pointer',
+                idx === 0
+                  ? 'bg-emerald-900 text-white border-emerald-900 shadow-md'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40',
+              ]}
+            >
+              <span>{tab.label}</span>
+              <span
+                class:list={[
+                  'calc-tab-badge rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0',
+                  idx === 0 ? 'bg-amber-400/20 text-amber-200' : 'bg-slate-100 text-slate-500',
+                ]}
+              >
+                {tab.badge}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tier 2: Other 6 Zakat Types -->
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Jenis Zakat Lain</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          {otherTabs.map((tab) => (
+            <button
+              type="button"
+              role="tab"
+              data-calc-tab={tab.id}
+              aria-selected="false"
+              class="calc-tab rounded-xl px-3.5 py-2.5 text-center text-xs sm:text-sm font-semibold border bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer"
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Calculator Body + Result Card -->
+    <div class="mt-6 grid gap-6 lg:grid-cols-12 items-start">
+      <!-- Left: Input Panels -->
+      <div class="lg:col-span-7 rounded-3xl bg-white p-6 sm:p-8 border border-slate-200/90 shadow-sm">
+        <!-- 1. ZAKAT PENDAPATAN -->
+        <div data-calc-panel="pendapatan" class="space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Pendapatan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Pilih kaedah <strong>Tanpa Tolakan</strong> (2.5% kasar) atau <strong>Dengan Tolakan Had Kifayah LZNK</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-100 p-1.5">
+            <button type="button" data-pendapatan-mode="dengan-tolakan" class="pendapatan-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-emerald-900 text-white shadow-sm transition-all cursor-pointer">
+              Dengan Tolakan (Had Kifayah)
+            </button>
+            <button type="button" data-pendapatan-mode="tanpa-tolakan" class="pendapatan-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Tanpa Tolakan (2.5% Kasar)
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">A. Pendapatan Setahun (RM)</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">Gaji Pokok Setahun (RM)</span>
+                <input id="p-gaji" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 60000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">Elaun & Bonus Setahun (RM)</span>
+                <input id="p-elaun" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 6000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="text-xs font-semibold text-slate-700">Pendapatan Lain / Freelance / Sewa Setahun (RM)</span>
+                <input id="p-lain" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+            </div>
+          </div>
+
+          <div id="p-tolakan-wrap" class="space-y-4 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">B. Tolakan Dibenarkan LZNK (Setahun)</p>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                Diri automatik: <span data-config="had_kifayah_diri_fmt">{formatRM(DEFAULT_CONFIG.had_kifayah_diri)}</span>
+              </span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">
+                  Bilangan Isteri (<span data-config="had_kifayah_isteri_fmt">{formatRM(DEFAULT_CONFIG.had_kifayah_isteri)}</span>/org)
+                </span>
+                <input id="p-isteri" type="number" min="0" max="4" step="1" inputmode="numeric" value="0" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">
+                  Bilangan Anak Tanggungan (<span data-config="had_kifayah_anak_fmt">{formatRM(DEFAULT_CONFIG.had_kifayah_anak)}</span>/org)
+                </span>
+                <input id="p-anak" type="number" min="0" max="30" step="1" inputmode="numeric" value="0" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">Caruman KWSP Pekerja Setahun (RM)</span>
+                <input id="p-kwsp" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 6600" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">Simpanan Tabung Haji Setahun (RM)</span>
+                <input id="p-th" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="text-xs font-semibold text-slate-700">Tolakan Lain Dibenarkan — Pilihan (RM)</span>
+                <input id="p-tolakan-lain" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00 (jika dinasihatkan amil)" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ZAKAT WANG SIMPANAN -->
+        <div data-calc-panel="simpanan" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Wang Simpanan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Mengikut ketetapan LZNK, zakat dikenakan 2.5% ke atas <strong>baki terendah</strong> dalam tempoh setahun (cukup haul) sekiranya mencapai paras nisab.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Baki Terendah Akaun Bank Setahun (RM)</span>
+              <input id="s-bank" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 40000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Simpanan Lain (Tabung Haji / FD / Tunai) (RM)</span>
+              <input id="s-lain" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Tolak Faedah Konvensional Tidak Patuh Syariah — Jika Ada (RM)</span>
+              <input id="s-faedah" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. ZAKAT EMAS & PERAK -->
+        <div data-calc-panel="emas" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Emas & Perak</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Nisab Emas Simpanan <strong>85g</strong> • Uruf Emas Perhiasan Kedah <strong><span data-config="uruf_emas_gram">{DEFAULT_CONFIG.uruf_emas_gram}</span>g</strong> (zakat atas lebihan) • Nisab Perak <strong>595g</strong>.
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Emas Simpanan / Pelaburan (gram)</span>
+              <input id="e-simpanan" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 100" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Emas Perhiasan Dipakai (gram)</span>
+              <input id="e-perhiasan" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 250" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Perak Dimiliki (gram)</span>
+              <input id="e-perak" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Harga Emas Semasa per Gram (RM)</span>
+              <input id="e-harga-emas" type="number" min="0" step="0.01" inputmode="decimal" value={DEFAULT_CONFIG.harga_emas_gram} class="mt-1.5 w-full rounded-xl border border-slate-300 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-xs font-semibold text-slate-700">Harga Perak Semasa per Gram (RM)</span>
+              <input id="e-harga-perak" type="number" min="0" step="0.01" inputmode="decimal" value={DEFAULT_CONFIG.harga_perak_gram} class="mt-1.5 w-full rounded-xl border border-slate-300 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. ZAKAT PERNIAGAAN -->
+        <div data-calc-panel="perniagaan" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Perniagaan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Sesuai untuk Sdn. Bhd., Enterprise, Koperasi (Modal Kerja) serta peniaga kecil/gerai (Untung Rugi).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-100 p-1.5">
+            <button type="button" data-niaga-mode="modal-kerja" class="niaga-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-emerald-900 text-white shadow-sm transition-all cursor-pointer">
+              Kaedah Modal Kerja
+            </button>
+            <button type="button" data-niaga-mode="untung-rugi" class="niaga-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Kaedah Untung Rugi
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span id="n-label-positif" class="text-xs font-semibold text-slate-700">Jumlah Aset Semasa (RM)</span>
+              <input id="n-positif" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 150000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span id="n-label-negatif" class="text-xs font-semibold text-slate-700">Jumlah Liabiliti Semasa (RM)</span>
+              <input id="n-negatif" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 40000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Pelarasan (+/-) — Pilihan (RM)</span>
+              <input id="n-pelarasan" type="number" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Peratus Pemilikan Saham Muslim (%)</span>
+              <input id="n-peratus" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="100" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. ZAKAT KWSP -->
+        <div data-calc-panel="kwsp" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat KWSP</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Pengeluaran KWSP wajib dizakatkan 2.5% sejurus dikeluarkan. Akaun 3 Fleksibel ditaksir seperti wang simpanan biasa.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-100 p-1.5">
+            <button type="button" data-kwsp-mode="pengeluaran" class="kwsp-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-emerald-900 text-white shadow-sm transition-all cursor-pointer">
+              Pengeluaran KWSP
+            </button>
+            <button type="button" data-kwsp-mode="akaun-3" class="kwsp-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Akaun 3 (Fleksibel)
+            </button>
+          </div>
+          <div class="space-y-4">
+            <label class="block">
+              <span id="k-label" class="text-xs font-semibold text-slate-700">Jumlah Wang KWSP Yang Dikeluarkan (RM)</span>
+              <input id="k-jumlah" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 50000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label id="k-gabung-wrap" class="flex items-start gap-2.5 rounded-2xl bg-emerald-50/60 border border-emerald-200/70 p-3.5 cursor-pointer">
+              <input id="k-gabung" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded accent-emerald-800" />
+              <span class="text-xs text-slate-700 leading-relaxed">
+                Saya mengesahkan jumlah ini mencukupi nisab (atau melebihi nisab apabila digabungkan dengan simpanan/harta lain) untuk dizakatkan terus 2.5%.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 6. ZAKAT SAHAM -->
+        <div data-calc-panel="saham" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Saham & Pelaburan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Merangkumi ekuiti patuh syariah, Unit Amanah (ASB/Unit Trust), REIT, dan ETF.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-100 p-1.5">
+            <button type="button" data-saham-mode="simpanan" class="saham-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-emerald-900 text-white shadow-sm transition-all cursor-pointer">
+              Simpanan / Dividen
+            </button>
+            <button type="button" data-saham-mode="trading" class="saham-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Jual Beli (Trading)
+            </button>
+          </div>
+          <div class="space-y-4">
+            <label class="block">
+              <span id="sh-label-nilai" class="text-xs font-semibold text-slate-700">Nilai Terendah Pegangan Saham Setahun (RM)</span>
+              <input id="sh-nilai" type="number" min="0" step="0.01" inputmode="decimal" placeholder="cth: 45000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">Dividen Patuh Syariah Diterima (RM)</span>
+                <input id="sh-dividen" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-700">Kos Brokerage / Jual Beli (RM)</span>
+                <input id="sh-kos" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. ZAKAT PADI -->
+        <div data-calc-panel="padi" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Padi (Kedah)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Nisab hasil padi Kedah ialah <strong><span data-config="nisab_padi_kg">{DEFAULT_CONFIG.nisab_padi_kg.toLocaleString('ms-MY')}</span> kg</strong> berat bersih setiap musim tuaian.
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Berat Bersih Hasil Padi (kg)</span>
+              <input id="pd-berat" type="number" min="0" step="1" inputmode="decimal" placeholder="cth: 5000" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Harga Jualan Padi per Tan Metrik (RM)</span>
+              <input id="pd-harga" type="number" min="0" step="0.01" inputmode="decimal" value="1500" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-xs font-semibold text-slate-700">Kaedah Pengairan Tanah</span>
+              <select id="pd-kadar" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold">
+                <option value="0.05">5% — Menggunakan kos jentera / skema pengairan berbayar (MADA)</option>
+                <option value="0.075">7.5% — Gabungan pengairan berbayar & air hujan</option>
+                <option value="0.1">10% — Air hujan / sungai semulajadi tanpa kos</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- 8. ZAKAT TERNAKAN -->
+        <div data-calc-panel="ternakan" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Ternakan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Kira bilangan haiwan wajib mengikut jadual fiqh (Kambing ≥ 40 ekor; Lembu/Kerbau ≥ 30 ekor) berserta anggaran nilai tunai RM.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-100 p-1.5">
+            <button type="button" data-ternak-mode="kambing" class="ternak-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-emerald-900 text-white shadow-sm transition-all cursor-pointer">
+              Kambing / Biri-biri
+            </button>
+            <button type="button" data-ternak-mode="lembu" class="ternak-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Lembu / Kerbau
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Bilangan Ternakan Cukup Haul (ekor)</span>
+              <input id="t-bilangan" type="number" min="0" step="1" inputmode="numeric" placeholder="cth: 45" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Anggaran Harga Seekor Untuk Tunai (RM)</span>
+              <input id="t-harga" type="number" min="0" step="10" inputmode="decimal" value="900" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 9. ZAKAT FITRAH -->
+        <div data-calc-panel="fitrah" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Zakat Fitrah Kedah</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Pilih kadar mengikut jenis beras makanan ruji keluarga anda di Negeri Kedah.
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Kadar Zakat Fitrah Kedah</span>
+              <select id="ft-kadar" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold">
+                <option value="tempatan">RM 9.00 — Beras Tempatan</option>
+                <option value="import">RM 15.00 — Beras Import / Seumpamanya</option>
+                <option value="basmathi">RM 23.00 — Beras Basmathi / Seumpamanya</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Bilangan Tanggungan (Termasuk Diri Sendiri)</span>
+              <input id="ft-bilangan" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 10. FIDYAH PUASA -->
+        <div data-calc-panel="fidyah" class="hidden space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-xl font-extrabold text-slate-900">Kalkulator Fidyah Puasa Kedah</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Kira bayaran fidyah bagi puasa wajib yang ditinggalkan mengikut kadar secupak beras di Negeri Kedah.
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Bilangan Hari Ditinggalkan</span>
+              <input id="fd-hari" type="number" min="0" max="3650" step="1" inputmode="numeric" placeholder="cth: 7" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700">Kadar Fidyah Sehari (Kedah)</span>
+              <select id="fd-kadar" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold">
+                <option value="asas">RM 2.00 / hari — Beras Super Special Import</option>
+                <option value="tinggi">RM 4.00 / hari — Beras Wangi / Perang / Pulut</option>
+              </select>
+            </label>
+            <div class="sm:col-span-2 space-y-3 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input id="fd-gandaan-aktif" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded accent-emerald-800" />
+                <span class="text-xs text-slate-700 leading-relaxed">
+                  <strong>Aktifkan Gandaan Tahun Tertunggak</strong> (mengikut mazhab Syafie / Kedah jika lewat qada' melangkau Ramadan berikutnya). Nyahaktifkan jika bagi uzur kekal atau tahun semasa.
+                </span>
+              </label>
+              <label id="fd-tahun-wrap" class="block">
+                <span class="text-xs font-semibold text-slate-700">Bilangan Tahun Melangkau Ramadan</span>
+                <input id="fd-tahun" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" class="mt-1 w-full sm:w-44 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold tabular-nums" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Instant Result Card + Multi-Zakat Cart -->
+      <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+        <!-- Active Calculator Result -->
+        <div class="rounded-3xl bg-white p-6 border-2 border-emerald-900/15 shadow-md">
+          <div class="flex items-center justify-between gap-2">
+            <span id="res-title" class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              Keputusan Zakat Pendapatan
+            </span>
+            <span id="res-badge" class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">
+              Masukkan Nilai
+            </span>
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-gradient-to-br from-emerald-950 to-emerald-800 text-white p-5">
+            <p class="text-xs text-emerald-200 font-medium">Anggaran Jumlah Zakat Wajib</p>
+            <p id="res-amount" class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-300 tabular-nums">
+              RM 0.00
+            </p>
+            <p id="res-monthly" class="hidden mt-1.5 text-xs font-semibold text-emerald-100 tabular-nums"></p>
+          </div>
+
+          <p id="res-status" class="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Masukkan maklumat kewangan anda di sebelah kiri untuk melihat kiraan zakat serta-merta.
+          </p>
+
+          <ul id="res-breakdown" class="mt-3 space-y-1.5 text-xs text-slate-500 border-t border-slate-100 pt-3"></ul>
+
+          <!-- Action Buttons on Result Card -->
+          <div class="mt-5 space-y-2.5">
+            <button
+              id="btn-add-summary"
+              type="button"
+              disabled
+              class="w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-emerald-900 bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-900 hover:bg-emerald-100 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              + Tambah ke Ringkasan Zakat Saya
+            </button>
+
+            <a
+              data-cta="bayar"
+              href={DEFAULT_CONFIG.cta_bayar_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-sm font-extrabold text-emerald-950 shadow-sm hover:bg-amber-400 transition-colors"
+            >
+              Bayar Terus di JomZakat Kedah ↗
+            </a>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a
+                id="btn-wa-current"
+                href={DEFAULT_CONFIG.cta_whatsapp_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-900 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors text-center"
+              >
+                WhatsApp Amil
+              </a>
+              <button
+                id="btn-copy-current"
+                type="button"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                Salin Ringkasan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Zakat Summary Cart -->
+        <div id="summary-cart" class="rounded-3xl bg-white p-6 border border-amber-300/80 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Ringkasan Zakat Saya</h3>
+              <p class="text-[11px] text-slate-500">Gabungkan beberapa jenis zakat sekali gus</p>
+            </div>
+            <span id="cart-count" class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 tabular-nums">
+              0 item
+            </span>
+          </div>
+
+          <div id="cart-empty" class="py-4 text-center text-xs text-slate-500">
+            Tiada item ditambah lagi. Kira zakat di atas dan klik <strong>"+ Tambah ke Ringkasan"</strong> jika anda ingin gabungkan lebih daripada satu jenis zakat.
+          </div>
+
+          <ul id="cart-list" class="hidden divide-y divide-slate-100 text-xs my-2"></ul>
+
+          <div id="cart-footer" class="hidden pt-3 border-t border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Jumlah Keseluruhan</span>
+              <span id="cart-total" class="text-xl font-extrabold text-emerald-900 tabular-nums">RM 0.00</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a
+                data-cta="bayar"
+                href={DEFAULT_CONFIG.cta_bayar_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-3 py-2.5 text-xs font-extrabold text-emerald-950 hover:bg-amber-400 transition-colors text-center"
+              >
+                Bayar Semua ↗
+              </a>
+              <a
+                id="btn-wa-cart"
+                href={DEFAULT_CONFIG.cta_whatsapp_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-xl bg-emerald-900 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors text-center"
+              >
+                WhatsApp Ringkasan
+              </a>
+            </div>
+            <button
+              id="btn-clear-cart"
+              type="button"
+              class="w-full text-[11px] font-semibold text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+            >
+              Kosongkan Ringkasan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/calculator-app.ts"></script>
