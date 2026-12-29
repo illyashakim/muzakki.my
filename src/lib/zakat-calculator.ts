@@ -566,6 +566,7 @@ export interface SummaryItem {
 export function buildWhatsAppSummaryUrl(
   whatsappPhone: string,
   items: SummaryItem[],
+  campaignCode?: string,
 ): string {
   const safePhone = whatsappPhone.replace(/[^\d]/g, '') || '60166665073';
   const total = round2(items.reduce((acc, item) => acc + clampNonNegative(item.jumlahZakat), 0));
@@ -583,6 +584,11 @@ export function buildWhatsAppSummaryUrl(
     '',
     'Mohon panduan / pengesahan untuk saya sempurnakan bayaran zakat ini. Terima kasih.',
   ];
+
+  const trimmedCode = typeof campaignCode === 'string' ? campaignCode.trim().toLowerCase() : '';
+  if (/^[a-z0-9]{3,12}$/.test(trimmedCode)) {
+    lines.push(`(Borang Web #${trimmedCode.toUpperCase()})`);
+  }
 
   return `https://wa.me/${safePhone}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

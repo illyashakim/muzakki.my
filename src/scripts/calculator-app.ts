@@ -1,3 +1,9 @@
+import type { TrackingPublicConfig } from '../lib/marketing';
+import {
+  getActiveCampaignCode,
+  initTrackingFromApi,
+  trackZakatEvent,
+} from './srai-tracker';
 import {
   DEFAULT_CONFIG,
   isAllowedBayarUrl,
@@ -137,7 +143,12 @@ async function hydrateConfigFromEdge(): Promise<void> {
       headers: { Accept: 'application/json' },
     });
     if (!res.ok) return;
-    const data = (await res.json()) as { config?: Partial<ZakatConfig> };
+    const data = (await res.json()) as {
+      config?: Partial<ZakatConfig>;
+      tracking?: TrackingPublicConfig;
+    };
+    initTrackingFromApi(data?.tracking);
+    trackZakatEvent('page_view', 'home');
     if (!data || typeof data !== 'object' || !data.config) return;
 
     const merged: ZakatConfig = {
@@ -344,16 +355,23 @@ function recalculate(): void {
 
   if (waBtn) {
     if (result.layak && result.jumlahZakat > 0) {
-      waBtn.href = buildWhatsAppSummaryUrl(activeConfig.whatsapp_phone, [
-        {
-          id: result.id,
-          nama: result.nama,
-          jumlahZakat: result.jumlahZakat,
-          ringkasan: result.butiran[0] ?? '',
-        },
-      ]);
+      waBtn.href = buildWhatsAppSummaryUrl(
+        activeConfig.whatsapp_phone,
+        [
+          {
+            id: result.id,
+            nama: result.nama,
+            jumlahZakat: result.jumlahZakat,
+            ringkasan: result.butiran[0] ?? '',
+          },
+        ],
+        getActiveCampaignCode(),
+      );
     } else {
-      waBtn.href = activeConfig.cta_whatsapp_url;
+      const code = getActiveCampaignCode();
+      waBtn.href = code
+        ? `https://wa.me/${activeConfig.whatsapp_phone.replace(/[^\d]/g, '') || '60166665073'}?text=${encodeURIComponent(`Assalamualaikum Tuan Amil SRAI Kulim (Muzakki.my), saya ingin bertanya mengenai zakat.\n(Borang Web #${code.toUpperCase()})`)}`
+        : activeConfig.cta_whatsapp_url;
     }
   }
 }
@@ -421,7 +439,11 @@ function renderCart(): void {
   const grandTotal = summaryCart.reduce((acc, item) => acc + item.jumlahZakat, 0);
   if (totalEl) totalEl.textContent = formatRM(grandTotal);
   if (waCartBtn) {
-    waCartBtn.href = buildWhatsAppSummaryUrl(activeConfig.whatsapp_phone, summaryCart);
+    waCartBtn.href = buildWhatsAppSummaryUrl(
+      activeConfig.whatsapp_phone,
+      summaryCart,
+      getActiveCampaignCode(),
+    );
   }
 }
 
@@ -570,10 +592,44 @@ function bindEvents(): void {
     });
   });
 
-  // Live calculation on any input/select inside calculator section
+  // Live calculation on any input/select inside calculator section + debounced funnel events
+  let engageTimer: ReturnType<typeof setTimeout> | null = null;
+  const scheduleCalcFunnel = () => {
+    if (engageTimer) clearTimeout(engageTimer);
+    engageTimer = setTimeout(() => {
+      trackZakatEvent('calc_engaged', activeTab);
+      if (latestResult && latestResult.layak && latestResult.jumlahZakat > 0) {
+        trackZakatEvent('zakat_wajib', activeTab, Math.round(latestResult.jumlahZakat * 100));
+      }
+    }, 1500);
+  };
+
   const calcRoot = document.getElementById('kalkulator');
-  calcRoot?.addEventListener('input', recalculate);
-  calcRoot?.addEventListener('change', recalculate);
+  calcRoot?.addEventListener('input', () => {
+    recalculate();
+    scheduleCalcFunnel();
+  });
+  calcRoot?.addEventListener('change', () => {
+    recalculate();
+    scheduleCalcFunnel();
+  });
+
+  // Outbound CTA conversion tracking (JomZakat & WhatsApp Amil)
+  document.querySelectorAll<HTMLAnchorElement>('a[data-cta="bayar"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      trackZakatEvent('click_jomzakat', activeTab);
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-cta="whatsapp"], #btn-wa-cart').forEach((a) => {
+    a.addEventListener('click', () => {
+      const code = getActiveCampaignCode();
+      if (code && a.id !== 'btn-wa-current' && a.id !== 'btn-wa-cart') {
+        a.href = `https://wa.me/${activeConfig.whatsapp_phone.replace(/[^\d]/g, '') || '60166665073'}?text=${encodeURIComponent(`Assalamualaikum Tuan Amil SRAI Kulim (Muzakki.my), saya ingin bertanya mengenai zakat.\n(Borang Web #${code.toUpperCase()})`)}`;
+      }
+      trackZakatEvent('click_whatsapp', activeTab);
+    });
+  });
 
   // Add to Multi-Zakat Summary Cart
   document.getElementById('btn-add-summary')?.addEventListener('click', () => {

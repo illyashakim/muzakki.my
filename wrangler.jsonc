@@ -20,5 +20,13 @@
   "routes": [
     { "pattern": "muzakki.my", "custom_domain": true },
     { "pattern": "www.muzakki.my", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "danasrai-db",
+      "database_id": "da84c75e-ea83-4344-869c-dea6346708a8",
+      "migrations_dir": "../danasrai/migrations"
+    }
   ]
 }
