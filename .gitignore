@@ -25,6 +25,7 @@ public/styles.css
 npm-debug.log*
 
 # Editor & OS files
+.superpowers/
 .vscode/*
 !.vscode/extensions.json
 .idea/
