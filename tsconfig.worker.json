@@ -6,8 +6,15 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "types": ["./worker-configuration.d.ts"]
   },
-  "include": ["src/worker.ts", "src/lib/config.ts", "src/env.d.ts", "worker-configuration.d.ts"]
+  "include": [
+    "src/worker.ts",
+    "src/lib/config.ts",
+    "src/lib/marketing.ts",
+    "src/env.d.ts",
+    "worker-configuration.d.ts"
+  ]
 }

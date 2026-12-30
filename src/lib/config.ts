@@ -189,100 +189,90 @@ export function parseCsvRows(csvText: string): string[][] {
   return rows;
 }
 
-export function parseAndSanitizeConfigCsv(csvText: string): ZakatConfig {
-  const rows = parseCsvRows(csvText);
-  const map = new Map<string, string>();
-
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
-    if (!row || row.length < 2) continue;
-    const key = row[0].trim().toLowerCase();
-    if (!key || key === 'key') continue;
-    map.set(key, row[1].trim());
-  }
-
-  const rawBayar = map.get('cta_bayar_url');
-  const rawWhatsapp = map.get('cta_whatsapp_url');
-  const rawPhone = map.get('whatsapp_phone');
-  const rawBannerActive = map.get('banner_aktif');
-  const rawBannerText = map.get('banner_teks');
-  const rawDate = map.get('tarikh_kemaskini');
+export function parseZakatConfigFromMap(record: Record<string, string>): ZakatConfig {
+  const get = (k: string): string | undefined => record[k];
+  const rawBayar = get('cta_bayar_url');
+  const rawWhatsapp = get('cta_whatsapp_url');
+  const rawPhone = get('whatsapp_phone');
+  const rawBannerActive = get('banner_aktif');
+  const rawBannerText = get('banner_teks');
+  const rawDate = get('tarikh_kemaskini');
 
   return {
     nisab_emas_rm: parseBoundedNumber(
-      map.get('nisab_emas_rm'),
+      get('nisab_emas_rm'),
       1000,
       500000,
       DEFAULT_CONFIG.nisab_emas_rm,
     ),
     harga_emas_gram: parseBoundedNumber(
-      map.get('harga_emas_gram'),
+      get('harga_emas_gram'),
       50,
       5000,
       DEFAULT_CONFIG.harga_emas_gram,
     ),
     harga_perak_gram: parseBoundedNumber(
-      map.get('harga_perak_gram'),
+      get('harga_perak_gram'),
       0.5,
       500,
       DEFAULT_CONFIG.harga_perak_gram,
     ),
     uruf_emas_gram: parseBoundedNumber(
-      map.get('uruf_emas_gram'),
+      get('uruf_emas_gram'),
       50,
       1000,
       DEFAULT_CONFIG.uruf_emas_gram,
     ),
     nisab_padi_kg: parseBoundedNumber(
-      map.get('nisab_padi_kg'),
+      get('nisab_padi_kg'),
       500,
       5000,
       DEFAULT_CONFIG.nisab_padi_kg,
     ),
     had_kifayah_diri: parseBoundedNumber(
-      map.get('had_kifayah_diri'),
+      get('had_kifayah_diri'),
       0,
       100000,
       DEFAULT_CONFIG.had_kifayah_diri,
     ),
     had_kifayah_isteri: parseBoundedNumber(
-      map.get('had_kifayah_isteri'),
+      get('had_kifayah_isteri'),
       0,
       50000,
       DEFAULT_CONFIG.had_kifayah_isteri,
     ),
     had_kifayah_anak: parseBoundedNumber(
-      map.get('had_kifayah_anak'),
+      get('had_kifayah_anak'),
       0,
       50000,
       DEFAULT_CONFIG.had_kifayah_anak,
     ),
     fitrah_tempatan: parseBoundedNumber(
-      map.get('fitrah_tempatan'),
+      get('fitrah_tempatan'),
       1,
       200,
       DEFAULT_CONFIG.fitrah_tempatan,
     ),
     fitrah_import: parseBoundedNumber(
-      map.get('fitrah_import'),
+      get('fitrah_import'),
       1,
       200,
       DEFAULT_CONFIG.fitrah_import,
     ),
     fitrah_basmathi: parseBoundedNumber(
-      map.get('fitrah_basmathi'),
+      get('fitrah_basmathi'),
       1,
       200,
       DEFAULT_CONFIG.fitrah_basmathi,
     ),
     fidyah_asas_rm: parseBoundedNumber(
-      map.get('fidyah_asas_rm'),
+      get('fidyah_asas_rm'),
       0.5,
       100,
       DEFAULT_CONFIG.fidyah_asas_rm,
     ),
     fidyah_tinggi_rm: parseBoundedNumber(
-      map.get('fidyah_tinggi_rm'),
+      get('fidyah_tinggi_rm'),
       0.5,
       100,
       DEFAULT_CONFIG.fidyah_tinggi_rm,
@@ -312,4 +302,19 @@ export function parseAndSanitizeConfigCsv(csvText: string): ZakatConfig {
         ? rawPhone.replace(/[^\d]/g, '')
         : DEFAULT_CONFIG.whatsapp_phone,
   };
+}
+
+export function parseAndSanitizeConfigCsv(csvText: string): ZakatConfig {
+  const rows = parseCsvRows(csvText);
+  const record: Record<string, string> = {};
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || row.length < 2) continue;
+    const key = row[0].trim().toLowerCase();
+    if (!key || key === 'key') continue;
+    record[key] = row[1].trim();
+  }
+
+  return parseZakatConfigFromMap(record);
 }
