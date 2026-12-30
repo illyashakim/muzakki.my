@@ -171,7 +171,23 @@ test('Worker GET /api/config reads D1 config + tracking with CTA guard, and POST
   assert.equal(piiAttempt.status, 400);
 
   // URL cleaner strips ?s=
-  const cleaned = buildCleanBrowserUrl('https://muzakki.my/?s=s27k&gclid=abc12345');
+  const cleaned = buildCleanBrowserUrl('https://muzakki.my/?s=s27k&gclid=abc12345') as {
+    cleanHref: string;
+    captured: { campaign_code?: string | null } | null;
+    removedAny?: boolean;
+  };
   assert.equal(cleaned.cleanHref, 'https://muzakki.my/');
   assert.equal(cleaned.captured?.campaign_code, 's27k');
+  assert.equal(cleaned.removedAny, true);
+
+  const untouched = buildCleanBrowserUrl('https://muzakki.my/') as { removedAny?: boolean };
+  assert.equal(untouched.removedAny, false);
+
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const headersPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', '_headers');
+  const headersText = fs.readFileSync(headersPath, 'utf8');
+  assert.equal(headersText.includes('https://analytics.google.com'), true);
+  assert.equal(headersText.includes('https://stats.g.doubleclick.net'), true);
 });

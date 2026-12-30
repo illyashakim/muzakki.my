@@ -43,6 +43,7 @@ function cleanToken(val: string | null, re: RegExp, lower = false): string | nul
 export function buildCleanBrowserUrl(rawHref: string): {
   cleanHref: string;
   captured: Partial<AttributionEnvelope> | null;
+  removedAny: boolean;
 } {
   const url = new URL(rawHref);
   const sp = url.searchParams;
@@ -59,12 +60,16 @@ export function buildCleanBrowserUrl(rawHref: string): {
     sCode || utmSource || utmMedium || utmCampaign || utmContent || utmTerm || gclid,
   );
 
+  let removedAny = false;
   for (const key of STRIP_PARAMS) {
-    sp.delete(key);
+    if (sp.has(key)) {
+      sp.delete(key);
+      removedAny = true;
+    }
   }
 
   return {
-    cleanHref: url.toString(),
+    cleanHref: removedAny ? url.toString() : rawHref,
     captured: hasAny
       ? {
           campaign_code: sCode,
@@ -76,6 +81,7 @@ export function buildCleanBrowserUrl(rawHref: string): {
           gclid,
         }
       : null,
+    removedAny,
   };
 }
 
@@ -99,7 +105,7 @@ export function getActiveCampaignCode(): string | undefined {
 function captureUrlAttributionOnLoad(): void {
   if (typeof window === 'undefined') return;
   try {
-    const { cleanHref, captured } = buildCleanBrowserUrl(window.location.href);
+    const { cleanHref, captured, removedAny } = buildCleanBrowserUrl(window.location.href);
     const existing = getActiveAttribution();
     let referrerHost: string | null = existing.referrer_host ?? null;
     if (!referrerHost && document.referrer) {
@@ -132,7 +138,7 @@ function captureUrlAttributionOnLoad(): void {
       );
     }
 
-    if (cleanHref !== window.location.href) {
+    if (removedAny && cleanHref !== window.location.href) {
       window.history.replaceState(null, '', cleanHref);
     }
   } catch {
@@ -196,9 +202,21 @@ export function initTrackingFromApi(tracking: TrackingPublicConfig | null | unde
   }
 
   if (tracking.tiktok_pixel_id && TIKTOK_PIXEL_RE.test(tracking.tiktok_pixel_id)) {
+    const ttqArr = ((window as unknown as { ttq?: unknown[] }).ttq =
+      (window as unknown as { ttq?: unknown[] }).ttq || []) as unknown as {
+      push: (...args: unknown[]) => void;
+      load?: (id: string) => void;
+      page?: () => void;
+      track?: (ev: string, data?: unknown) => void;
+    };
+    ttqArr.load = ttqArr.load || ((id: string) => ttqArr.push(['load', id]));
+    ttqArr.page = ttqArr.page || (() => ttqArr.push(['page']));
+    ttqArr.track = ttqArr.track || ((ev: string, d?: unknown) => ttqArr.push(['track', ev, d]));
     loadExternalScriptOnce(
       `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${encodeURIComponent(tracking.tiktok_pixel_id)}&lib=ttq`,
     );
+    ttqArr.load(tracking.tiktok_pixel_id);
+    ttqArr.page();
   }
 }
 
